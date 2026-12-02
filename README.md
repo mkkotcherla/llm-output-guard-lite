@@ -27,10 +27,10 @@ Model or SDK → output guard → application, renderer, or JSON consumer
 npm install llm-output-guard-lite
 ```
 
-**Python:** PyPI publication is pending. Download **verified-packages** from a successful [Package verification](https://github.com/mkkotcherla/llm-output-guard-lite/actions/workflows/package.yml) run, extract the archive, and install the wheel locally.
+**Python:** Install version 0.1.0 from [PyPI](https://pypi.org/project/llm-output-guard-lite/).
 
 ```sh
-python -m pip install ./llm_output_guard_lite-0.1.0-py3-none-any.whl
+python -m pip install llm-output-guard-lite
 ```
 
 Node supports ESM, CommonJS, and TypeScript declarations. Compatibility checks cover Node 18, 20, 22, and 24, with 18 and 20 treated as legacy targets. Python supports 3.10 through 3.14 in the verified matrix and includes typing information. See the [release checks and checksums](docs/OG-01E.md).
