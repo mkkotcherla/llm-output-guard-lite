@@ -21,13 +21,15 @@ Model or SDK → output guard → application, renderer, or JSON consumer
 
 ## Installation
 
-**Release status:** version 0.1.0 is available as verified build artifacts. The public npm and PyPI packages are pending publication. Download **verified-packages** from a successful run of [Package verification](https://github.com/mkkotcherla/llm-output-guard-lite/actions/workflows/package.yml), extract the archive, and install the desired package locally.
+**Node.js:** Install version 0.1.0 from [npm](https://www.npmjs.com/package/llm-output-guard-lite).
 
 ```sh
-# Node.js
-npm install ./llm-output-guard-lite-0.1.0.tgz
+npm install llm-output-guard-lite
+```
 
-# Python
+**Python:** PyPI publication is pending. Download **verified-packages** from a successful [Package verification](https://github.com/mkkotcherla/llm-output-guard-lite/actions/workflows/package.yml) run, extract the archive, and install the wheel locally.
+
+```sh
 python -m pip install ./llm_output_guard_lite-0.1.0-py3-none-any.whl
 ```
 
