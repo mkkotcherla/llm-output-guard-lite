@@ -1,0 +1,57 @@
+{
+  "name": "llm-output-guard-lite",
+  "version": "0.1.0",
+  "description": "Local heuristic output guardrails for LLM applications",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsdown --entry src/index.ts --format esm,cjs --dts --clean --target node18",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test",
+    "coverage": "npm run build && node --experimental-test-coverage --test",
+    "prepack": "npm run build 1>&2 && node -e \"require('node:fs').copyFileSync('../../LICENSE','LICENSE')\"",
+    "lint:package": "publint",
+    "check:types:package": "attw",
+    "lint": "eslint src",
+    "verify:tarball": "node scripts/verify-tarball.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "0.54.0",
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/node": "^18.19.0",
+    "eslint": "10.16.0",
+    "openai": "4.104.0",
+    "publint": "0.3.12",
+    "tsdown": "0.12.9",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "overrides": {
+    "rolldown": "1.0.0-beta.19"
+  },
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

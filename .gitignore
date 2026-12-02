@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.venv/
+__pycache__/
+/packages/node/LICENSE
+.coverage
+.mypy_cache/
+.pytest_cache/
+/artifacts/*.whl
+/artifacts/*.tar.gz

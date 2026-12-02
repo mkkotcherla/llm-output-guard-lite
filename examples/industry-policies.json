@@ -1,0 +1,28 @@
+{
+  "customerSupport": {
+    "mode": "REDACT",
+    "url": {"hosts": ["help.example.test"]}
+  },
+  "finance": {
+    "mode": "BLOCK",
+    "url": {"hosts": ["reports.example.test"]}
+  },
+  "healthcare": {
+    "mode": "REDACT",
+    "sensitiveLiterals": ["SYNTHETIC-PATIENT-ID"],
+    "url": {"hosts": []}
+  },
+  "education": {
+    "mode": "REDACT",
+    "keywords": ["SYNTHETIC-ASSESSMENT-KEY"],
+    "url": {"hosts": ["classroom.example.test"]}
+  },
+  "softwareDevelopment": {
+    "mode": "REDACT",
+    "rules": {
+      "OPENAI_KEY": {"action": "BLOCK"},
+      "GITHUB_TOKEN": {"action": "BLOCK"},
+      "AWS_KEY": {"action": "BLOCK"}
+    }
+  }
+}

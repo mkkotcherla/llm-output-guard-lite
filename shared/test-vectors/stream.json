@@ -1,0 +1,7 @@
+[
+  {"name":"buffered empty","config":{"streaming":"BUFFERED"},"chunks":["",""],"output":"","decision":"ALLOW","status":"COMPLETED","partialEmission":false},
+  {"name":"buffered zero emission after hard block","config":{"streaming":"BUFFERED","mode":"BLOCK"},"chunks":["First line\n","user@","example.test"],"output":"","decision":"BLOCK","status":"BLOCKED","partialEmission":false},
+  {"name":"buffered JSON","config":{"streaming":"BUFFERED","json":{"unquotedKeys":true}},"chunks":["{em","ail: \"user@","example.test\"}"],"output":"{\"email\":\"[REDACTED_EMAIL]\"}","decision":"REDACT","status":"COMPLETED","partialEmission":false},
+  {"name":"incremental safe line before late block","config":{"streaming":"INCREMENTAL"},"chunks":["Safe line\nuser@","example.test\n","![broken"],"output":"Safe line\n[REDACTED_EMAIL]\n","decision":"BLOCK","status":"BLOCKED","partialEmission":true},
+  {"name":"shadow audit passthrough","config":{"streaming":"PASSTHROUGH_AUDIT","mode":"SHADOW_AUDIT"},"chunks":["Synthetic text ","user@","example.test"],"output":"Synthetic text user@example.test","decision":"ALLOW","hypotheticalDecision":"REDACT","status":"COMPLETED","partialEmission":false}
+]

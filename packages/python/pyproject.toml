@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-output-guard-lite"
+version = "0.1.0"
+description = "Local heuristic output guardrails for LLM applications"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_output_guard_lite"]
+
+[tool.hatch.build.targets.sdist]
+ignore-vcs = true
+exclude = ["**/__pycache__", "**/*.pyc"]
+only-include = ["src", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src/llm_output_guard_lite"]
