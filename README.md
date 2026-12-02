@@ -21,7 +21,7 @@ Model or SDK → output guard → application, renderer, or JSON consumer
 
 ## Installation
 
-**Node.js:** Install version 0.1.0 from [npm](https://www.npmjs.com/package/llm-output-guard-lite).
+**Node.js:** Install version 0.1.1 from [npm](https://www.npmjs.com/package/llm-output-guard-lite).
 
 ```sh
 npm install llm-output-guard-lite

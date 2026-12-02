@@ -1,7 +1,7 @@
 {
   "name": "llm-output-guard-lite",
-  "version": "0.1.0",
-  "description": "Local heuristic output guardrails for LLM applications",
+  "version": "0.1.1",
+  "description": "Local LLM output guardrails for Node.js with PII and credential redaction, JSON validation, URL policies, and protected text streaming.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -53,5 +53,26 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "llm",
+    "llm-guardrails",
+    "output-validation",
+    "pii-redaction",
+    "secret-detection",
+    "json-validation",
+    "json-repair",
+    "streaming",
+    "openai",
+    "anthropic"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mkkotcherla/llm-output-guard-lite.git",
+    "directory": "packages/node"
+  },
+  "homepage": "https://github.com/mkkotcherla/llm-output-guard-lite#readme",
+  "bugs": {
+    "url": "https://github.com/mkkotcherla/llm-output-guard-lite/issues"
   }
 }
