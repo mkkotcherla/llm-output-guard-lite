@@ -1,0 +1,11 @@
+{
+  "name": "llm-output-guard-lite-award-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node demo.mjs"
+  },
+  "dependencies": {
+    "llm-output-guard-lite": "0.1.2"
+  }
+}

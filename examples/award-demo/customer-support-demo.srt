@@ -1,0 +1,76 @@
+1
+00:00:00,000 --> 00:00:06,600
+Customer-support assistants produce output that
+goes straight to callers or application code.
+
+2
+00:00:06,600 --> 00:00:12,000
+This demo puts a local policy check
+between the model and those destinations.
+
+3
+00:00:12,000 --> 00:00:20,360
+It uses the published llm-output-guard-lite
+npm package and synthetic order EX-104.
+
+4
+00:00:20,360 --> 00:00:24,880
+The first generated reply includes a synthetic email.
+
+5
+00:00:24,880 --> 00:00:31,360
+The guard reports REDACT and the customer gets
+the rest of the message with the email replaced.
+
+6
+00:00:31,360 --> 00:00:35,360
+The next reply includes an external image reference.
+
+7
+00:00:35,360 --> 00:00:37,960
+The default media policy blocks it.
+
+8
+00:00:37,960 --> 00:00:41,880
+The customer sees a generic application error.
+
+9
+00:00:41,880 --> 00:00:47,280
+The support queue expects an order ID and a reply.
+
+10
+00:00:47,280 --> 00:00:52,560
+The valid record reaches the queue with the email redacted.
+
+11
+00:00:52,560 --> 00:00:58,920
+The record missing the order ID is
+blocked before queue insertion.
+
+12
+00:00:58,920 --> 00:01:05,120
+The final case starts with ordinary support
+text and ends with a disallowed image.
+
+13
+00:01:05,120 --> 00:01:09,360
+In buffered mode, the application waits for the final decision.
+
+14
+00:01:09,360 --> 00:01:15,440
+The guard blocks this response and the
+customer receives zero model-output bytes.
+
+15
+00:01:15,440 --> 00:01:20,040
+The guard runs in-process with zero runtime dependencies.
+
+16
+00:01:20,040 --> 00:01:26,800
+The demo uses mock responses and illustrates the
+policy decisions on the four cases you just saw.
+
+17
+00:01:26,800 --> 00:01:35,240
+The library and documentation are
+public on GitHub, npm, and PyPI.

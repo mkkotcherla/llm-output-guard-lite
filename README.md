@@ -6,6 +6,8 @@
 
 A support chatbot might accidentally include a customer's email in a shared chat or produce a JSON record without a required field. Put the guard between the model and your response handler. It can redact the address before delivery and block the incomplete record before application code consumes it.
 
+[**Customer support demo** (MP4, 1 min 35 sec)](https://raw.githubusercontent.com/mkkotcherla/llm-output-guard-lite/main/examples/award-demo/customer-support-demo.mp4) · [Run the example](examples/award-demo/) · [Captions](examples/award-demo/customer-support-demo.srt)
+
 | Capability | Problem it solves |
 | --- | --- |
 | Text redaction and blocking | Recognizable personal information, credentials, or application-specific literals in a generated reply. |
