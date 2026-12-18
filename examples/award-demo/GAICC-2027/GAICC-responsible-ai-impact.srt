@@ -1,0 +1,77 @@
+1
+00:00:00,000 --> 00:00:05,880
+Should a support assistant send a reply
+that exposes a customer's email address?
+
+2
+00:00:05,880 --> 00:00:12,200
+With a local guard, developers can check each
+reply and decide what the customer receives.
+
+3
+00:00:12,200 --> 00:00:20,560
+It uses the published llm-output-guard-lite
+npm package and synthetic order EX-104.
+
+4
+00:00:20,560 --> 00:00:25,080
+The first generated reply includes a synthetic email.
+
+5
+00:00:25,080 --> 00:00:31,560
+The guard reports REDACT and the customer gets
+the rest of the message with the email replaced.
+
+6
+00:00:31,560 --> 00:00:35,560
+The next reply includes an external image reference.
+
+7
+00:00:35,560 --> 00:00:38,160
+The default media policy blocks it.
+
+8
+00:00:38,160 --> 00:00:42,080
+The customer sees a generic application error.
+
+9
+00:00:42,080 --> 00:00:47,480
+The support queue expects an order ID and a reply.
+
+10
+00:00:47,480 --> 00:00:52,760
+The valid record reaches the queue with the email redacted.
+
+11
+00:00:52,760 --> 00:00:59,120
+The record missing the order ID is
+blocked before queue insertion.
+
+12
+00:00:59,120 --> 00:01:05,320
+The final case starts with ordinary support
+text and ends with a disallowed image.
+
+13
+00:01:05,320 --> 00:01:09,560
+In buffered mode, the application waits for the final decision.
+
+14
+00:01:09,560 --> 00:01:15,640
+The guard blocks this response and the
+customer receives zero model-output bytes.
+
+15
+00:01:15,640 --> 00:01:21,480
+Each decision includes a reason that
+developers can check against their own policy.
+
+16
+00:01:21,480 --> 00:01:29,400
+These four tests use synthetic data. Anyone can rerun them
+and inspect exactly what reached the customer or queue.
+
+17
+00:01:29,400 --> 00:01:37,840
+The library and documentation are
+public on GitHub, npm, and PyPI.
