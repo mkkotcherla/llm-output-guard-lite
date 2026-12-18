@@ -1,0 +1,51 @@
+[
+  {
+    "id": "llm-output-guard-lite@0.1.2",
+    "name": "llm-output-guard-lite",
+    "version": "0.1.2",
+    "size": 34366,
+    "unpackedSize": 117218,
+    "shasum": "bc0acfe9413e6839939c46d728128d6386d5ea09",
+    "integrity": "sha512-ZgRzUr/WiHcIxPadyH3mYDYjhc7hSaCiffp6wicWyH93kyAM7rdd00kFPiv7/IvNe8VcBZYFS0U1KpVBOu21XQ==",
+    "filename": "llm-output-guard-lite-0.1.2.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1091,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 17783,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.cjs",
+        "size": 42221,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.cts",
+        "size": 6540,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 6606,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 40835,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 2142,
+        "mode": 420
+      }
+    ],
+    "entryCount": 7,
+    "bundled": []
+  }
+]

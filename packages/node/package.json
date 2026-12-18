@@ -1,6 +1,6 @@
 {
   "name": "llm-output-guard-lite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local LLM output guardrails for Node.js with PII and credential redaction, JSON validation, URL policies, and protected text streaming.",
   "license": "MIT",
   "type": "module",

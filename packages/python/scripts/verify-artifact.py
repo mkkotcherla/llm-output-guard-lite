@@ -12,11 +12,12 @@ import tempfile
 
 SMOKE = """
 import asyncio
+import sys
 from importlib.metadata import distribution
 from llm_output_guard_lite import create_output_guard, create_stream_guard
 
 info = distribution('llm-output-guard-lite')
-assert info.version == '0.1.0'
+assert info.version == sys.argv[1]
 assert not info.requires
 assert any(str(file).endswith('/py.typed') for file in info.files or [])
 
@@ -41,6 +42,11 @@ def main() -> None:
     parser.add_argument("--wheelhouse", type=Path, help="Offline build dependencies for an sdist install")
     args = parser.parse_args()
     artifact = args.artifact.resolve(strict=True)
+    name = artifact.name
+    if not name.startswith("llm_output_guard_lite-") or not name.endswith((".whl", ".tar.gz")):
+        parser.error("expected a wheel or source distribution for llm-output-guard-lite")
+    suffix = name.removeprefix("llm_output_guard_lite-")
+    version = suffix.split("-", 1)[0] if name.endswith(".whl") else suffix.removesuffix(".tar.gz")
     uv = shutil.which("uv")
     if not uv:
         parser.error("uv is required for offline artifact verification")
@@ -56,7 +62,7 @@ def main() -> None:
         if args.wheelhouse:
             install.extend(("--find-links", str(args.wheelhouse.resolve(strict=True))))
         subprocess.run([*install, str(artifact)], cwd=location, env=env, check=True)
-        subprocess.run([str(python), "-Ic", SMOKE], cwd=location, env=env, check=True)
+        subprocess.run([str(python), "-Ic", SMOKE, version], cwd=location, env=env, check=True)
         subprocess.run([*installer, "check", "--python", str(python)], cwd=location, env=env, check=True)
 
 
